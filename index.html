@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bakers Oven — Baking At Its Best (Student Project)</title>
+
+  <!-- Free Google Fonts matching the reference typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="icon" type="image/webp" href="images/2ybsiayv669mpufkl49kznnwewrud22f6ngorzfb-1761385146.webp" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       IMMOVABLE TOP DISCLAIMER BAR
+       ========================================================= -->
+  <div class="top-disclaimer-bar" role="region" aria-label="Project disclaimer">
+    <p>
+      Independent student project <span class="hide-sm">&middot; Not Bakers Oven's official site</span>
+      <a href="#disclaimer-note" class="top-note-link">Read the note</a>
+    </p>
+  </div>
+
+  <!-- =========================================================
+       STICKY HEADER: LOGO (HOME) + SEARCH + WISHLIST/CART + CATEGORIES
+       ========================================================= -->
+  <header class="site-header">
+    <!-- Top Row: Logo | Search Bar | Wishlist & Cart -->
+    <div class="container header-top">
+      <!-- Original Bakers Oven Logo (Acts as Home Button) -->
+      <a href="#home" class="brand-logo" aria-label="Bakers Oven Home">
+        <img src="images/2ybsiayv669mpufkl49kznnwewrud22f6ngorzfb-1761385146.webp" alt="Bakers Oven - Baking At Its Best" class="logo-img" />
+      </a>
+
+      <!-- Center Search Bar -->
+      <form id="headerSearchForm" class="header-search" role="search">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="I am shopping for..."
+          aria-label="Search cakes"
+        />
+        <button type="submit" class="header-search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
+      </form>
+
+      <!-- Top-Right Actions: Wishlist & Cart -->
+      <div class="header-actions">
+        <button type="button" id="openWishlistBtn" class="header-action-btn" aria-label="Open Wishlist">
+          <span class="action-icon-wrap">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8z" />
+            </svg>
+            <span id="wishlistCount" class="count-badge">0</span>
+          </span>
+          <span class="action-label">Wishlist</span>
+        </button>
+
+        <button type="button" id="openCartBtn" class="header-action-btn" aria-label="Open Cart">
+          <span class="action-icon-wrap">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+              <path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6" />
+            </svg>
+            <span id="cartCount" class="count-badge">0</span>
+          </span>
+          <span class="action-label">Cart</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Second Row: Centered Category Bar -->
+    <div class="header-categories">
+      <div class="container">
+        <nav class="category-bar" id="categoryBar" aria-label="Cake Categories">
+          <button type="button" class="category-pill" data-category="Birthday Cakes">
+            <span class="cat-thumb" aria-hidden="true">&#127874;</span>
+            <span>Birthday Cakes</span>
+          </button>
+          <button type="button" class="category-pill" data-category="Corporate Cakes">
+            <span class="cat-thumb" aria-hidden="true">&#128188;</span>
+            <span>Corporate Cakes</span>
+          </button>
+          <button type="button" class="category-pill" data-category="Wedding Cakes">
+            <span class="cat-thumb" aria-hidden="true">&#128141;</span>
+            <span>Wedding Cakes</span>
+          </button>
+          <button type="button" class="category-pill" data-category="Anniversary Cakes">
+            <span class="cat-thumb" aria-hidden="true">&#10084;&#65039;</span>
+            <span>Anniversary Cakes</span>
+          </button>
+          <button type="button" class="category-pill" data-category="Gift Hampers">
+            <span class="cat-thumb" aria-hidden="true">&#127873;</span>
+            <span>Gift Hampers</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION (Interactive Slider + Stacked Promo Cards)
+         ========================================================= -->
+    <section id="home" class="hero-section">
+      <div class="container hero-wrapper">
+        <button
+          type="button"
+          id="prevSlideBtn"
+          class="hero-edge-arrow left-arrow"
+          aria-label="Previous slide"
+        >
+          &lsaquo;
+        </button>
+
+        <div class="hero-grid">
+          <!-- Left Main Blush-Pink Slide Card -->
+          <div class="hero-main-card">
+            <div class="hero-text">
+              <span class="pill-tag" id="heroTag">Special Collection</span>
+              <h1 id="heroTitle">Bakers Oven<br />Baking At Its Best</h1>
+              <p id="heroDesc">
+                Celebrate your sweet moments with handcrafted premium cakes.
+              </p>
+              <a href="#best-selling" class="btn-primary">Order Now &rarr;</a>
+
+              <!-- Slide Indicator Dots -->
+              <div id="carouselDots" class="carousel-dots"></div>
+            </div>
+
+            <div class="hero-image-box">
+              <img
+                id="heroImage"
+                src="images/4573-1796037681.webp"
+                alt="Anniversary celebration cake"
+              />
+            </div>
+          </div>
+
+          <!-- Right Stacked Warm-Beige Promo Cards -->
+          <div class="hero-side-cards">
+            <article class="promo-card">
+              <div class="promo-content">
+                <h3>Romantic Red Velvet<br />&amp; Rose Cakes</h3>
+                <p>Velvety layers topped with fresh blooms for unforgettable anniversaries.</p>
+              </div>
+              <img
+                src="images/4570-1796037185.webp"
+                alt="Red rose anniversary cake"
+              />
+            </article>
+
+            <article class="promo-card">
+              <div class="promo-content">
+                <h3>Pastel Minis &amp;<br />Giftable Treats</h3>
+                <p>Delicate heart-shaped bakes crafted to sweeten every little milestone.</p>
+              </div>
+              <img
+                src="images/4572-1796037592.webp"
+                alt="Pastel heart cakes"
+              />
+            </article>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="nextSlideBtn"
+          class="hero-edge-arrow right-arrow"
+          aria-label="Next slide"
+        >
+          &rsaquo;
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BEST SELLING CAKES
+         Best Seller, New Collections & Trending Cakes
+         ========================================================= -->
+    <section id="best-selling" class="section-padded">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="catalogTitle">Best Selling Cakes</h2>
+          <p>Handcrafted with love and the finest ingredients, baked fresh every day</p>
+        </div>
+
+        <!-- Three Filter Tabs -->
+        <div class="filter-bar" id="filterBar">
+          <button type="button" class="filter-btn active" data-collection="Best Seller">
+            Best Seller
+          </button>
+          <button type="button" class="filter-btn" data-collection="New Collections">
+            New Collections
+          </button>
+          <button type="button" class="filter-btn" data-collection="Trending Cakes">
+            Trending Cakes
+          </button>
+        </div>
+
+        <!-- Size Note & Sort Only (Search Moved to Top Header) -->
+        <div class="shop-toolbar">
+          <p class="size-note">Cakes with a size menu are priced from 500 g. Hampers, wedding tier cakes and cakes marked &ldquo;As shown&rdquo; have a fixed price.</p>
+          <label class="sort-wrap" for="sortSelect">
+            <span>Sort by</span>
+            <select id="sortSelect">
+              <option value="default">Featured</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- 5-Column Product Grid (Populated via script.js) -->
+        <div id="productGrid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DELIVERY PINCODE CHECKER (Demo)
+         ========================================================= -->
+    <section id="delivery" class="delivery-section">
+      <div class="container delivery-inner">
+        <div>
+          <h2>Check Delivery in Your Area</h2>
+          <p>Enter your 6-digit Gurgaon pincode to see if we can deliver to you.</p>
+        </div>
+        <form id="pincodeForm" class="pincode-form" novalidate>
+          <input type="text" id="pincodeInput" inputmode="numeric" maxlength="6" placeholder="e.g. 122001" aria-label="Delivery pincode" />
+          <button type="submit" class="btn-primary">Check</button>
+        </form>
+        <p id="pincodeResult" class="pincode-result" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EXPERIENCE LABEL SECTION (Since 2009)
+         ========================================================= -->
+    <section id="experience" class="section-padded experience-section">
+      <div class="container experience-grid">
+        <div class="experience-text">
+          <span class="since-pill">Since 2009</span>
+          <h2>
+            Baking At Its Best <span class="accent-orange">Bakers Oven</span>
+          </h2>
+          <p>
+            We specialize in all sorts of designer cakes, fondant cakes, and theme-based
+            cakes. From Frozen cakes and Avengers cakes to baby shower, anniversary, and
+            customized photo cakes&mdash;we bring your sweet visions to life with premium
+            quality ingredients.
+          </p>
+
+          <div class="stats-row">
+            <div class="stat-item">
+              <strong class="stat-number">17+</strong>
+              <span class="stat-label">Years Experience</span>
+            </div>
+            <div class="stat-item">
+              <strong class="stat-number">10+</strong>
+              <span class="stat-label">Retail Outlets</span>
+            </div>
+            <div class="stat-item">
+              <strong class="stat-number">100k+</strong>
+              <span class="stat-label">Happy Cravings</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="experience-visual">
+          <div class="experience-frame">
+            <img
+              src="images/4574-1796038680.webp"
+              alt="Photo frame anniversary cake"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WHY CHOOSE BAKERS OVEN SECTION
+         ========================================================= -->
+    <section id="why-us" class="why-us-section">
+      <div class="container">
+        <div class="section-header light-text">
+          <h2>Why Choose Bakers Oven</h2>
+          <p>
+            Because quality is never a coincidence &mdash; it is always the result of
+            intelligent effort
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">&#127807;</span>
+            <h3>Fresh Ingredients</h3>
+            <p>We source premium ingredients daily &mdash; no compromises, ever.</p>
+          </article>
+
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">&#128080;</span>
+            <h3>Handmade Quality</h3>
+            <p>Every product is crafted by hand with expert skill and care.</p>
+          </article>
+
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">&#128666;</span>
+            <h3>Fast Delivery</h3>
+            <p>Fresh-to-your-door delivery within 2&ndash;4 hours across the city.</p>
+          </article>
+
+          <article class="why-card">
+            <span class="why-icon" aria-hidden="true">&#128230;</span>
+            <h3>Custom Orders</h3>
+            <p>Dream it, and we'll bake it &mdash; fully personalized creations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIDEO & CUSTOMIZED DESIGNER CAKE SECTION
+         ========================================================= -->
+    <section id="customize" class="section-padded bg-cream">
+      <div class="container">
+        <div class="custom-cake-card">
+          <!-- Left Side: Bakery Video -->
+          <div class="custom-video-box">
+            <video autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-label="Bakers Oven bakery video">
+              <source src="cafe_original.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <!-- Right Side: Customized Designer Cake Form -->
+          <div class="custom-form-box">
+            <span class="eyebrow-label">DREAM CAKES</span>
+            <h2>
+              Customized Designer<br />
+              <span class="italic-orange">Cakes Crafted Just For You</span>
+            </h2>
+            <p class="form-subtext">
+              Have a specific design in mind? Fill in our quick enquiry form below, and
+              our cake expert will get in touch with you shortly.
+            </p>
+
+            <form id="customCakeForm" class="inquiry-form" novalidate>
+              <div class="form-row-two">
+                <input
+                  type="text"
+                  id="customerName"
+                  name="customerName"
+                  placeholder="Your Name"
+                  required
+                />
+                <input
+                  type="tel"
+                  id="customerPhone"
+                  name="customerPhone"
+                  placeholder="Phone Number"
+                  required
+                />
+              </div>
+
+              <textarea
+                id="cakeDescription"
+                name="cakeDescription"
+                rows="4"
+                placeholder="Describe your dream cake (flavour, occasion, size, design preferences...)"
+                required
+              ></textarea>
+
+              <div class="file-upload-group">
+                <label for="referenceImage">Upload Reference Image (optional)</label>
+                <input
+                  type="file"
+                  id="referenceImage"
+                  name="referenceImage"
+                  accept="image/*"
+                />
+              </div>
+
+              <button type="submit" class="btn-primary full-width">
+                Send Inquiry
+              </button>
+              <div id="formFeedback" class="form-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SWEET WORDS FROM CLIENTS SECTION
+         ========================================================= -->
+    <section id="reviews" class="section-padded">
+      <div class="container">
+        <div class="section-header">
+          <h2>Sweet Words from Clients</h2>
+          <p>Read what our happy customers have to say about our bakes</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">
+              "Bakers Oven made the most beautiful chocolate truffle cake for my
+              daughter's birthday! Highly recommended."
+            </p>
+            <div class="reviewer-info">
+              <span class="avatar-circle">P</span>
+              <div>
+                <strong>Pooja Sharma</strong>
+                <span>Gurgaon Sector 45</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">
+              "Absolutely love their fresh fruit cake. The fruits were fresh, and the
+              sweetness was perfectly balanced."
+            </p>
+            <div class="reviewer-info">
+              <span class="avatar-circle">R</span>
+              <div>
+                <strong>Rahul Dev</strong>
+                <span>Connaught Place</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="review-quote">
+              "On-time delivery and amazing customer support. Their WhatsApp team helped
+              me customize the design perfectly."
+            </p>
+            <div class="reviewer-info">
+              <span class="avatar-circle">A</span>
+              <div>
+                <strong>Amit Verma</strong>
+                <span>DLF Phase 3</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FAQ SECTION (Fixed Accordion)
+         ========================================================= -->
+    <section id="faq" class="section-padded bg-cream">
+      <div class="container faq-container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers about delivery, add-ons and messages with your cake</p>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Does Bakers Oven provide midnight cake delivery?</span>
+              <span class="faq-plus">&#9660;</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, midnight cake delivery is available for orders placed in advance. Please choose the midnight slot while ordering so that your cake reaches on time for the celebration.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Does your website also deliver on Sundays and public holidays?</span>
+              <span class="faq-plus">&#9660;</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes, we deliver on Sundays and public holidays as well, so your celebration is never missed. Delivery slots may fill up quickly on festive days, so we suggest ordering early.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>What other items can be sent along with the cake? Are any specific product combination options also available?</span>
+              <span class="faq-plus">&#9660;</span>
+            </button>
+            <div class="faq-answer">
+              <p>You can add candles, greeting cards, flowers, chocolates and balloons along with your cake. Ready-made combos are also available; check the offers on Zomato or Swiggy or ask our team on WhatsApp.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Can we send messages along with cake?</span>
+              <span class="faq-plus">&#9660;</span>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! You can add a personalised message to be written on the cake and a handwritten greeting card, which is delivered along with your order.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SLIDE-OUT DRAWER FOR WISHLIST & CART (No Payment)
+       ========================================================= -->
+  <div id="drawerOverlay" class="drawer-overlay hidden"></div>
+  <aside id="sideDrawer" class="side-drawer hidden" aria-label="Wishlist and Cart Drawer">
+    <div class="drawer-header">
+      <h3 id="drawerTitle">Your Cart</h3>
+      <button type="button" id="closeDrawerBtn" class="close-drawer-btn" aria-label="Close panel">
+        &times;
+      </button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div id="drawerFooter" class="drawer-footer"></div>
+  </aside>
+
+  <!-- =========================================================
+       CONTACT FOOTER (Exact Details from Reference + Static Note)
+       ========================================================= -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Column 1: Logo, Exact Address, Email, Phone & Newsletter -->
+        <div class="footer-col">
+          <div class="footer-logo-wrap">
+            <img src="images/2ybsiayv669mpufkl49kznnwewrud22f6ngorzfb-1761385146.webp" alt="Bakers Oven - Baking At Its Best" class="footer-logo-img" />
+          </div>
+          <p class="footer-contact-text">
+            Shop No: 140-141, Sector 31-32A Main Huda Market,<br />
+            Gurgaon, Haryana 122001
+          </p>
+          <p class="footer-contact-text">info@bakersoven.in</p>
+          <p class="footer-contact-text">9810812576</p>
+          <p class="footer-contact-text">Hours: Mon &ndash; Sun, 10:00 AM &ndash; 12:00 Midnight</p>
+
+          <div class="stay-in-touch">
+            <h4>Stay in Touch</h4>
+            <p>Get exclusive deals, new arrivals and sweet surprises.</p>
+            <form id="newsletterForm" class="newsletter-form" novalidate>
+              <input type="email" id="newsletterEmail" placeholder="Your email" aria-label="Your email" />
+              <button type="submit">Subscribe</button>
+            </form>
+            <p id="newsletterMsg" class="newsletter-msg" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <!-- Column 2: Need Help -->
+        <div class="footer-col">
+          <h4>Need Help</h4>
+          <ul class="footer-links">
+            <li><a href="#contact">Contact Us</a></li>
+            <li><a href="#faq">FAQ's</a></li>
+            <li><a href="#customize">Custom Orders</a></li>
+            <li><a href="#experience">About Bakers Oven</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Official Ordering & Maps -->
+        <div class="footer-col">
+          <h4>Order &amp; Visit</h4>
+          <ul class="footer-links">
+            <li>
+              <a
+                href="https://www.zomato.com/ncr/restaurants/bakers-oven"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Order on Zomato &nearr;
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.swiggy.com/city/gurgaon/bakers-oven-gurugram-sector-33-rest1005292"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Order on Swiggy &nearr;
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Bakers+Oven+Sector+31-32A+Main+Huda+Market+Gurgaon"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Maps Location &nearr;
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/bakersovengurgaon/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram @bakersovengurgaon &nearr;
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Follow & Reach Us -->
+      <div class="footer-extra">
+        <div class="social-row">
+          <span class="social-title">Follow &amp; Reach Us</span>
+          <a class="social-btn" href="https://www.instagram.com/bakersovengurgaon/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a class="social-btn" href="https://wa.me/919810812576" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="currentColor"><path d="M16.01 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.75A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.18 29 16S23.18 3 16.01 3zm0 23.63c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.97 1.04 1.06-3.87-.27-.43a10.58 10.58 0 0 1-1.63-5.63c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.52 3.12a10.57 10.57 0 0 1 3.11 7.51c0 5.86-4.77 10.63-10.63 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.66s1.14 3.09 1.3 3.3c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.google.com/maps/search/?api=1&query=Bakers+Oven+Sector+31-32A+Main+Huda+Market+Gurgaon" target="_blank" rel="noopener noreferrer" aria-label="Google Maps">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- STATIC ACADEMIC DISCLAIMER NOTE -->
+      <div id="disclaimer-note" class="footer-note-box">
+        <p>
+          Note: This website is an independent student project developed as an academic
+          assignment for IIM Bangalore's BBA (WebDev course). It is not the official
+          website of Bakers Oven and is not endorsed by the business. It is used with the
+          owner's permission strictly for this academic purpose, not for commercial use,
+          advertising or actual customer transactions, and it will be taken down after
+          grading.
+        </p>
+      </div>
+      <p class="footer-copy">&copy; 2026 Student project by Keshav Verma &middot; Not the official Bakers Oven website.</p>
+    </div>
+  </footer>
+
+  <!-- Cake detail pop-up -->
+  <div id="cakeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-card">
+      <button type="button" id="closeModalBtn" class="modal-close" aria-label="Close">&times;</button>
+      <img id="modalImg" alt="" class="modal-img" />
+      <div class="modal-info">
+        <span id="modalTag" class="pill-tag"></span>
+        <h3 id="modalName"></h3>
+        <p id="modalDesc" class="modal-desc"></p>
+        <p class="modal-meta"><strong>Flavour:</strong> <span id="modalFlavour"></span></p>
+        <label class="size-label" for="modalSize">Size</label>
+        <select id="modalSize" class="size-select"></select>
+        <p id="modalPrice" class="modal-price"></p>
+        <button type="button" id="modalAddBtn" class="btn-primary full-width">+ Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating buttons (WhatsApp Icon) -->
+  <a href="https://wa.me/919810812576?text=Hi%20Bakers%20Oven%2C%20I%20would%20like%20to%20enquire%20about%20a%20cake." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true">
+      <path d="M16.01 3C8.83 3 3 8.83 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.75A12.94 12.94 0 0 0 16.01 29C23.18 29 29 23.18 29 16S23.18 3 16.01 3zm0 23.63c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.97 1.04 1.06-3.87-.27-.43a10.58 10.58 0 0 1-1.63-5.63c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.52 3.12a10.57 10.57 0 0 1 3.11 7.51c0 5.86-4.77 10.63-10.63 10.63zm5.83-7.96c-.32-.16-1.89-.93-2.18-1.04-.29-.11-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.09-1.11 2.66s1.14 3.09 1.3 3.3c.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.21 2 .13.61-.09 1.89-.77 2.15-1.52.27-.74.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+    </svg>
+  </a>
+  <button type="button" id="backToTop" class="back-to-top" aria-label="Back to top">&uarr;</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
